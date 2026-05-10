@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bookmarks Organizer</title>
+  <link rel="stylesheet" href="viewer.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🔖</span>
+      <span>Bookmarks Organizer</span>
+    </div>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search bookmarks…" autocomplete="off" />
+    </div>
+    <div class="actions">
+      <button id="scanBtn" class="primary">⟳ Scan</button>
+      <button id="cancelBtn" class="ghost" hidden>Cancel</button>
+      <button id="optionsBtn" class="ghost" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <div id="progress" class="progress" hidden>
+    <div class="progress-row">
+      <strong id="phaseLabel">Idle</strong>
+      <span id="phaseDetail" class="muted"></span>
+      <span class="spacer"></span>
+      <span id="phaseCount" class="muted"></span>
+    </div>
+    <div class="bar"><div id="bar" class="bar-fill"></div></div>
+  </div>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-section">
+        <div class="side-title">Categories</div>
+        <ul id="catTree" class="tree"></ul>
+      </div>
+      <div class="side-section">
+        <div class="side-title">By status</div>
+        <ul id="statusTree" class="tree"></ul>
+      </div>
+      <div class="side-section">
+        <div class="side-title">Top domains</div>
+        <ul id="domainList" class="tree compact"></ul>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="content-header">
+        <div id="viewLabel" class="view-label">All bookmarks</div>
+        <div id="viewCount" class="muted"></div>
+        <span class="spacer"></span>
+        <div class="bulk" id="bulkBar" hidden>
+          <span id="bulkCount"></span>
+          <button id="bulkRecat" class="ghost">Re-categorize</button>
+          <button id="bulkDelete" class="danger">Delete from Chrome</button>
+          <button id="bulkExport" class="ghost">Export ⇩</button>
+        </div>
+      </div>
+      <div class="list-wrap">
+        <ul id="list" class="list" tabindex="0"></ul>
+        <div id="empty" class="empty" hidden>
+          <p>No bookmarks yet.</p>
+          <p class="muted">Click <strong>⟳ Scan</strong> to read your Chrome bookmarks and categorize them with Gemini.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <dialog id="exportDialog" class="dialog">
+    <form method="dialog">
+      <h3>Export current view</h3>
+      <p class="muted">Exports the <strong id="exportCount">0</strong> bookmarks currently shown in the list.</p>
+      <div class="row">
+        <button value="json" class="primary">JSON</button>
+        <button value="html">HTML</button>
+        <button value="md">Markdown</button>
+        <button value="cancel" class="ghost">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

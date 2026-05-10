@@ -1,0 +1,92 @@
+:root {
+  --bg: #fff;
+  --fg: #202124;
+  --muted: #5f6368;
+  --line: #e0e0e0;
+  --card: #fff;
+  --primary: #1a73e8;
+  --primary-fg: #fff;
+  --danger: #d93025;
+  --ok: #137333;
+  --warn: #b06000;
+  --shadow: 0 1px 2px rgba(60, 64, 67, 0.1), 0 2px 6px rgba(60, 64, 67, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202124;
+    --fg: #e8eaed;
+    --muted: #9aa0a6;
+    --line: #3c4043;
+    --card: #292a2d;
+    --primary: #8ab4f8;
+    --primary-fg: #202124;
+    --danger: #f28b82;
+    --ok: #81c995;
+    --warn: #fdd663;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 24px;
+}
+.card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 28px 32px;
+}
+h1 { font-size: 20px; margin: 0 0 4px 0; font-weight: 500; }
+h2 { font-size: 15px; margin: 28px 0 8px 0; font-weight: 500; }
+.lead { color: var(--muted); margin: 4px 0 24px 0; }
+section { padding: 16px 0; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: 0; padding-top: 0; }
+p { margin: 6px 0; color: var(--fg); }
+p + p { margin-top: 4px; }
+
+label {
+  display: grid;
+  grid-template-columns: 320px 120px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+input[type="text"], input[type="password"], input[type="number"], select {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--primary); }
+input[type="number"] { width: 100%; }
+.hint { color: var(--muted); font-size: 12px; }
+.row { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+.row > input[type="password"], .row > input[type="text"] { flex: 1; }
+button {
+  font: inherit;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+}
+button:hover { background: var(--card); }
+button.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+button.primary:hover { filter: brightness(1.05); }
+button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+.status { font-size: 13px; color: var(--muted); }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--danger); }
+.status.warn { color: var(--warn); }
+a { color: var(--primary); }

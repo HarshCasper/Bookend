@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bookmarks Organizer — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Bookmarks Organizer</h1>
+    <p class="lead">A scan reads your bookmarks, checks each link, and asks Gemini to organize them. Everything stays on this machine.</p>
+
+    <section>
+      <h2>Google Gemini API key</h2>
+      <p>Used for categorization. Stored locally only.</p>
+      <p>
+        Don't have one? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create a free key →</a>
+      </p>
+      <div class="row">
+        <input id="apiKey" type="password" placeholder="AIzaSy..." spellcheck="false" autocomplete="off" />
+        <button id="toggleVis" type="button" title="Show / hide">👁</button>
+      </div>
+      <div class="row">
+        <button id="save" class="primary">Validate &amp; save</button>
+        <button id="clear">Clear</button>
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Scan settings</h2>
+      <label>
+        Liveness fetch concurrency
+        <input id="livenessConcurrency" type="number" min="1" max="50" value="10" />
+        <span class="hint">Number of URLs fetched in parallel.</span>
+      </label>
+      <label>
+        Liveness fetch timeout (seconds)
+        <input id="livenessTimeoutSec" type="number" min="2" max="60" value="8" />
+      </label>
+      <label>
+        AI assignment batch size
+        <input id="aiBatchSize" type="number" min="1" max="50" value="20" />
+        <span class="hint">Bookmarks per Gemini request during the assignment pass.</span>
+      </label>
+      <label>
+        AI concurrency
+        <input id="aiConcurrency" type="number" min="1" max="20" value="10" />
+      </label>
+      <label>
+        Gemini model
+        <select id="aiModel">
+          <option value="gemini-2.0-flash" selected>gemini-2.0-flash (fast, cheap)</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash (smarter, slower)</option>
+        </select>
+      </label>
+      <div class="row">
+        <button id="saveSettings" class="primary">Save settings</button>
+        <span id="settingsStatus" class="status"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Reset</h2>
+      <p>Wipes scanned snapshot data from this machine. Your Chrome bookmarks are not touched.</p>
+      <button id="wipeData" class="danger">Wipe scanned data</button>
+      <span id="wipeStatus" class="status"></span>
+    </section>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
