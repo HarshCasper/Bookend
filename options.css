@@ -43,9 +43,13 @@ body {
   box-shadow: var(--shadow);
   padding: 28px 32px;
 }
-h1 { font-size: 20px; margin: 0 0 4px 0; font-weight: 500; }
+h1 { font-size: 20px; margin: 0; font-weight: 500; }
+.brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.brand-logo { width: 56px; height: 56px; border-radius: 12px; }
+.brand-row h1 + .small { margin: 2px 0 0 0; }
 h2 { font-size: 15px; margin: 28px 0 8px 0; font-weight: 500; }
 .lead { color: var(--muted); margin: 4px 0 24px 0; }
+.small { font-size: 12px; }
 section { padding: 16px 0; border-top: 1px solid var(--line); }
 section:first-of-type { border-top: 0; padding-top: 0; }
 p { margin: 6px 0; color: var(--fg); }

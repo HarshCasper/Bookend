@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Bookmarks Organizer",
+  "name": "Bookend: AI-powered Bookmark Organizer",
   "version": "0.1.0",
-  "description": "AI-powered bookmark organizer: liveness checks, smart categorization, and a clean viewer for thousands of bookmarks.",
+  "description": "Sort, categorize, and clean up years of accumulated Chrome bookmarks with AI. Open source, BYO Gemini key.",
   "permissions": ["bookmarks", "storage"],
   "optional_host_permissions": ["<all_urls>"],
   "background": {
@@ -10,7 +10,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Open Bookmarks Organizer"
+    "default_title": "Open Bookend"
   },
   "options_page": "options.html",
   "icons": {
