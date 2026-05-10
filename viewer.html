@@ -52,12 +52,27 @@
         <div id="viewLabel" class="view-label">All bookmarks</div>
         <div id="viewCount" class="muted"></div>
         <span class="spacer"></span>
+        <div class="sort">
+          <label for="sortBy" class="muted small">Sort</label>
+          <select id="sortBy">
+            <option value="title">Title (A→Z)</option>
+            <option value="newest">Date added (newest first)</option>
+            <option value="oldest">Date added (oldest first)</option>
+          </select>
+        </div>
         <div class="bulk" id="bulkBar" hidden>
           <span id="bulkCount"></span>
-          <button id="bulkRecat" class="ghost">Re-categorize</button>
+          <button id="bulkRecat" class="ghost">Move to category…</button>
           <button id="bulkDelete" class="danger">Delete from Chrome</button>
           <button id="bulkExport" class="ghost">Export ⇩</button>
         </div>
+      </div>
+      <div class="list-header">
+        <label class="select-all">
+          <input id="selectAll" type="checkbox" />
+          <span class="muted small">Select page</span>
+        </label>
+        <span class="spacer"></span>
       </div>
       <div class="list-wrap">
         <ul id="list" class="list" tabindex="0"></ul>
@@ -66,10 +81,17 @@
           <p class="muted">Click <strong>⟳ Scan</strong> to read your Chrome bookmarks and categorize them with Gemini.</p>
         </div>
       </div>
+      <div class="list-footer">
+        <div id="pageInfo" class="muted small"></div>
+        <span class="spacer"></span>
+        <div id="paginationBottom" class="pagination"></div>
+      </div>
     </section>
   </main>
 
   <div id="toast" class="toast" hidden></div>
+
+  <ul id="ctxMenu" class="ctx-menu" hidden></ul>
 
   <dialog id="exportDialog" class="dialog">
     <form method="dialog">
@@ -80,6 +102,33 @@
         <button value="html">HTML</button>
         <button value="md">Markdown</button>
         <button value="cancel" class="ghost">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="recatDialog" class="dialog">
+    <form id="recatForm" method="dialog">
+      <h3>Move <span id="recatCount">0</span> bookmark(s) to…</h3>
+      <p class="muted small">Pick a destination from your existing taxonomy, or pick "New category…" to create one.</p>
+      <label class="form-label">
+        Category
+        <select id="recatCategory" required></select>
+      </label>
+      <label class="form-label">
+        Subcategory
+        <select id="recatSubcategory"></select>
+      </label>
+      <label class="form-label" id="newCatRow" hidden>
+        New category name
+        <input id="newCatName" type="text" placeholder="e.g., Personal Finance" />
+      </label>
+      <label class="form-label" id="newSubRow" hidden>
+        New subcategory name
+        <input id="newSubName" type="text" placeholder="e.g., Mutual Funds (leave empty for none)" />
+      </label>
+      <div class="row end">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button value="ok" id="recatOk" class="primary">Move</button>
       </div>
     </form>
   </dialog>
